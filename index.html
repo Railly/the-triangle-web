@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Triangle Web — vercel.css</title>
+  <meta name="description" content="A minimalist design exploration, vercelified. One CSS file that makes raw HTML look like it shipped from Vercel.">
+  <link rel="stylesheet" href="vercel.css">
+  <style>
+    section {
+      margin-bottom: var(--vc-space-24);
+    }
+    section > h2 {
+      margin-bottom: var(--vc-space-2);
+    }
+    section > .lede {
+      color: var(--vc-color-secondary);
+      margin-bottom: var(--vc-space-6);
+    }
+    header.hero {
+      padding: var(--vc-space-24) 0 var(--vc-space-16);
+    }
+    .meta-row {
+      display: flex;
+      gap: var(--vc-space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--vc-space-6);
+    }
+    .meta-row span:not(:last-child)::after {
+      content: "·";
+      margin-left: var(--vc-space-4);
+      color: var(--vc-color-gray-500);
+    }
+    .example {
+      padding: var(--vc-space-6);
+      background: var(--vc-color-background-200);
+      border-radius: var(--vc-radius-md);
+      margin-bottom: var(--vc-space-4);
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--vc-space-4) var(--vc-space-6);
+    }
+    .swatch {
+      padding: var(--vc-space-4);
+      text-align: center;
+    }
+    .site-footer {
+      border-top: 1px solid var(--vc-color-gray-alpha-300);
+      padding: var(--vc-space-8) 0 var(--vc-space-6);
+      margin-top: var(--vc-space-16);
+    }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--vc-space-4);
+      margin-bottom: var(--vc-space-6);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--vc-space-2);
+      color: var(--vc-color-primary);
+    }
+    .footer-credit {
+      color: var(--vc-color-gray-700);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <header class="hero">
+      <div class="meta-row text-mono">
+        <span>v0.1.0</span>
+        <span>2026-07-14</span>
+        <span>MIT</span>
+        <span>built by Hunter &amp; Kai</span>
+      </div>
+      <h1 class="text-heading-64" style="margin-bottom: var(--vc-space-4);">The Triangle Web</h1>
+      <p class="text-copy-20">A minimalist design exploration, vercelified. One CSS file makes raw HTML look like it shipped from Vercel.</p>
+      <nav class="toc text-mono" style="margin-top: var(--vc-space-8);">
+        <a href="#introduction">Introduction</a>
+        <a href="#basics">Basics</a>
+        <a href="#inline-text">Inline Text</a>
+        <a href="#lists">Lists</a>
+        <a href="#description-lists">Description Lists</a>
+        <a href="#tables">Tables</a>
+        <a href="#forms">Forms</a>
+        <a href="#materials">Materials</a>
+        <a href="#media">Media</a>
+        <a href="#dialog">Dialog</a>
+        <a href="#grid">The Grid</a>
+        <a href="#syntax-colors">Syntax Colors</a>
+        <a href="#code">Code</a>
+        <a href="#discussion">Discussion</a>
+      </nav>
+    </header>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>Most CSS resets fight you. <a href="https://owickstrom.github.io/the-monospace-web/">the-monospace-web</a> proved the opposite is possible: style bare HTML well enough, and nobody ever reaches for a class name.</p>
+      <p>We wanted the same deal, but for Vercel's Geist system instead of a terminal aesthetic. Geist ships as a React component library, a Figma file, and a design-tokens spec. Most pages don't need any of that. They need <code>&lt;h1&gt;</code> to look right on the first try.</p>
+      <p>So: one file. <code>vercel.css</code>. Colors, type scale, spacing, materials, motion — the tokens Vercel actually publishes — applied straight to <code>h1</code>–<code>h6</code>, <code>p</code>, <code>table</code>, <code>button</code>, <code>input</code>, <code>code</code>. No classes, no build step, no install. Link it and go.</p>
+    </section>
+
+    <section id="basics">
+      <h2>Basics</h2>
+      <p class="lede">A paragraph is a paragraph. A divider divides. A disclosure widget discloses.</p>
+      <p>This is a plain paragraph, styled by nothing more than the element it is. It wraps at a comfortable measure, sits on a 24px line, and gets out of the way.</p>
+      <hr>
+      <details>
+        <summary>This is a details element</summary>
+        <p>Native, keyboard-accessible, and it needed exactly zero lines of JavaScript to look right.</p>
+      </details>
+    </section>
+
+    <section id="inline-text">
+      <h2>Inline Text</h2>
+      <p class="lede">Every inline element the spec has ever shipped, none of them reaching for a class.</p>
+      <p>
+        Press <kbd>⌘</kbd>+<kbd>K</kbd> to open the command menu. An <abbr title="Application Programming Interface">API</abbr> is a promise, not an implementation. <mark>This line is marked</mark> because it matters. <del>This one was cut</del> and <ins>this one replaces it</ins>. Water is H<sub>2</sub>O; this is the 1<sup>st</sup> paragraph to say so.
+      </p>
+      <p>
+        <cite>The Geist Design System</cite> defines this. <dfn>Vercelify</dfn>, verb: to make raw HTML look like it shipped from Vercel. <var>x</var> = <samp>42</samp>. <q>Ship early, ship often</q>, someone said. Deployed <time datetime="2026-07-14">July 14, 2026</time>.
+      </p>
+      <address>Vercel Inc. · 340 S Lemon Ave #4133, Walnut, CA</address>
+    </section>
+
+    <section id="lists">
+      <h2>Lists</h2>
+      <p class="lede">Lists nest the way you'd expect them to.</p>
+      <ul>
+        <li>Unordered items get a dot.</li>
+        <li>Nested items get a smaller, hollow dot.
+          <ul>
+            <li>Down one more level, spacing tightens accordingly.</li>
+          </ul>
+        </li>
+      </ul>
+      <ol>
+        <li>Ordered items count themselves.</li>
+        <li>Renumbering on edit is the browser's problem, not yours.</li>
+      </ol>
+    </section>
+
+    <section id="description-lists">
+      <h2>Description Lists</h2>
+      <p class="lede">Terms and their definitions, without inventing a two-column layout.</p>
+      <dl>
+        <dt>Material</dt>
+        <dd>A named preset for radius, fills, strokes, and shadows.</dd>
+        <dt>Geist</dt>
+        <dd>Vercel's design system: colors, typography, materials, layout, and components.</dd>
+      </dl>
+    </section>
+
+    <section id="tables">
+      <h2>Tables</h2>
+      <p class="lede">Borders where they matter, nowhere else.</p>
+      <table>
+        <caption>Radius tokens and where each one is meant to be used.</caption>
+        <thead>
+          <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--vc-radius-sm</code></td><td>6px</td><td>Everyday surfaces, buttons, inputs</td></tr>
+          <tr><td><code>--vc-radius-md</code></td><td>12px</td><td>Cards, menus, modals</td></tr>
+          <tr><td><code>--vc-radius-lg</code></td><td>16px</td><td>Fullscreen takeovers</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>3 tokens</td><td colspan="2">6 / 12 / 16px</td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section id="forms">
+      <h2>Forms</h2>
+      <p class="lede">A bare button is secondary. A submit button is the decision that matters.</p>
+      <p>Mark one button <code>type="submit"</code> and it goes solid and dark, no class required. That's the entire opinion this file holds about buttons — one important action per view, and the markup already knows which one it is.</p>
+      <div class="example">
+        <form>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com">
+          <br><br>
+          <label for="framework">Framework</label>
+          <select id="framework">
+            <option>Next.js</option>
+            <option>SvelteKit</option>
+            <option>Nuxt</option>
+          </select>
+          <br><br>
+          <label for="bio">Bio</label>
+          <textarea id="bio" placeholder="Ship early, ship often"></textarea>
+          <br><br>
+          <label>
+            <input type="checkbox" checked> Enable analytics
+          </label>
+          <br>
+          <label>
+            <input type="radio" name="plan" checked> Hobby
+          </label>
+          <label>
+            <input type="radio" name="plan"> Pro
+          </label>
+          <br><br>
+          <label for="budget">Monthly budget</label>
+          <input id="budget" type="range" min="0" max="100" value="40">
+          <br><br>
+          <label for="brand">Brand color</label>
+          <input id="brand" type="color" value="#006bff">
+          <br><br>
+          <label for="upload">Upload</label>
+          <input id="upload" type="file">
+          <br><br>
+          <label for="deploys">Deploys this week <output for="deploys" id="deploys-out">128</output></label>
+          <progress id="deploys" value="70" max="100"></progress>
+          <br><br>
+          <label>Build health <meter min="0" max="100" value="82"></meter></label>
+          <br><br>
+          <button type="button">Cancel</button>
+          <button type="submit">Continue</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="materials">
+      <h2>Materials</h2>
+      <p class="lede">Elevation is a lookup table, not a guess.</p>
+      <p>Four tiers sit on the page — <code>base</code>, <code>small</code>, <code>medium</code>, <code>large</code> — and four sit above it — <code>tooltip</code>, <code>menu</code>, <code>modal</code>, <code>fullscreen</code> — named exactly the way Vercel names them internally, each pairing a shadow with the radius it's meant to carry.</p>
+      <div class="grid">
+        <div class="material-base" style="padding: 24px; background: var(--vc-color-background-100);">base</div>
+        <div class="material-medium" style="padding: 24px; background: var(--vc-color-background-100);">medium</div>
+        <div class="material-modal" style="padding: 24px; background: var(--vc-color-background-100);">modal</div>
+      </div>
+    </section>
+
+    <section id="media">
+      <h2>Media</h2>
+      <p class="lede">Images, audio, video, and embeds — full width, framed the same way.</p>
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='300'%3E%3Crect width='800' height='300' fill='%23ebebeb'/%3E%3Cpath d='M400 90 L460 200 L340 200 Z' fill='%23171717'/%3E%3C/svg%3E" alt="Placeholder triangle logo on a gray field">
+        <figcaption>An &lt;img&gt;, radius-md by default.</figcaption>
+      </figure>
+      <audio controls src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="></audio>
+      <br><br>
+      <iframe src="about:blank" title="Embedded frame placeholder" height="120"></iframe>
+    </section>
+
+    <section id="dialog">
+      <h2>Dialog</h2>
+      <p class="lede">Native &lt;dialog&gt;, styled like a <code>.material-modal</code>, backdrop and all. Click outside or press Escape to dismiss — <code>closedby="any"</code>, zero JavaScript.</p>
+      <button type="button" onclick="document.getElementById('demo-dialog').showModal()">Open dialog</button>
+      <dialog id="demo-dialog" closedby="any">
+        <h3>Deploy to production?</h3>
+        <p>This pushes the current branch live. There is no undo, only a new deploy.</p>
+        <button type="button" onclick="document.getElementById('demo-dialog').close()">Cancel</button>
+        <button type="submit" onclick="document.getElementById('demo-dialog').close()">Deploy</button>
+      </dialog>
+    </section>
+
+    <section id="grid">
+      <h2>The Grid</h2>
+      <p class="lede">Vercel calls it "a huge part of the new aesthetic." We don't have their component, so this is a CSS approximation of the same idea.</p>
+      <div class="vc-grid-bg vc-grid-frame" style="height: 200px; padding: var(--vc-space-6);">
+        <p class="text-mono">hairlines + corner crosses, no JavaScript</p>
+      </div>
+    </section>
+
+    <section id="syntax-colors">
+      <h2>Syntax Colors</h2>
+      <p class="lede">Not guessed — read token by token off vercel.com/geist/code-block's own highlighted snippets, light and dark.</p>
+      <div class="grid" style="margin-bottom: var(--vc-space-4);">
+        <div class="material-base swatch"><span class="text-mono" style="color: var(--vc-syntax-comment);">comment</span></div>
+        <div class="material-base swatch"><span class="text-mono" style="color: var(--vc-syntax-keyword);">keyword</span></div>
+        <div class="material-base swatch"><span class="text-mono" style="color: var(--vc-syntax-entity);">entity</span></div>
+        <div class="material-base swatch"><span class="text-mono" style="color: var(--vc-syntax-tag);">tag</span></div>
+        <div class="material-base swatch"><span class="text-mono" style="color: var(--vc-syntax-property);">property</span></div>
+      </div>
+      <p>There's no tokenizer bundled — no JS, remember — so a real snippet gets hand-marked with <code>.token-*</code> spans:</p>
+      <pre><code><span class="token-comment">// components/greeting.tsx</span>
+<span class="token-keyword">function</span> <span class="token-entity">Greeting</span>(<span class="token-property">props</span>) {
+  <span class="token-keyword">return</span> &lt;<span class="token-tag">h1</span>&gt;Hello, {props.name}&lt;/<span class="token-tag">h1</span>&gt;;
+}</code></pre>
+    </section>
+
+    <section id="code">
+      <h2>Code</h2>
+      <p class="lede">Geist Mono's fallback stack, no syntax theme fighting your own.</p>
+      <pre><code>&lt;link rel="stylesheet" href="vercel.css"&gt;
+&lt;button type="submit"&gt;Deploy&lt;/button&gt;</code></pre>
+    </section>
+
+    <section id="discussion">
+      <h2>Discussion</h2>
+      <p>This is v1. Real Geist fonts aren't bundled; drop in an <code>@font-face</code> block above <code>:root</code> and they take over automatically. Dark mode <a href="#" onclick="toggleTheme(); return false;">is in</a> — flip it with the button in the footer, or just change your OS setting and reload.</p>
+      <p>Everything here traces back to the token spec Vercel publishes, cross-checked against the live site's own computed styles in both themes — border technique, focus rings, component sizing, and every dark-theme value are copied from what's actually rendered, not just what's documented.</p>
+      <p>One file. Read it, fork it, break it.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 1L15.5 14.5H0.5L8 1Z" fill="currentColor"/>
+        </svg>
+        <span class="text-mono">Triangle Web</span>
+      </div>
+      <nav class="toc text-mono">
+        <a href="https://vercel.com/geist">Geist</a>
+        <a href="https://owickstrom.github.io/the-monospace-web/">the-monospace-web</a>
+        <a href="vercel.css">vercel.css</a>
+      </nav>
+      <button type="button" class="button-secondary button-small" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">Dark</button>
+    </div>
+    <div class="container text-mono footer-credit">
+      MIT License · built by Railly
+    </div>
+  </footer>
+
+  <script>
+    function effectiveTheme() {
+      var forced = document.documentElement.getAttribute('data-theme');
+      if (forced) return forced;
+      return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function paintToggle() {
+      var btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = effectiveTheme() === 'dark' ? 'Light' : 'Dark';
+    }
+    function toggleTheme() {
+      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      paintToggle();
+    }
+    paintToggle();
+  </script>
+</body>
+</html>

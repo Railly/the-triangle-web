@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vercel.css — sanity check</title>
+  <link rel="stylesheet" href="vercel.css">
+</head>
+<body>
+  <main class="container">
+    <h1>The Triangle Web</h1>
+    <p>A single stylesheet that vercelifies raw HTML by default. No classes, no build step.</p>
+
+    <h2>Headings</h2>
+    <h3>Level three</h3>
+    <h4>Level four</h4>
+    <h5>Level five</h5>
+    <h6>Level six</h6>
+
+    <h2>Text</h2>
+    <p>This is a paragraph with a <a href="#">link</a>, some <strong>bold</strong> text, and <em>emphasis</em>.</p>
+    <blockquote>A blockquote should sit slightly indented with a quiet left border.</blockquote>
+    <p>Inline <code>code()</code> and a block below:</p>
+    <pre><code>function vercelify(html) {
+  return applyGeistTokens(html);
+}</code></pre>
+
+    <h2>Lists</h2>
+    <ul>
+      <li>Bulleted item one</li>
+      <li>Bulleted item two
+        <ul>
+          <li>Nested item</li>
+        </ul>
+      </li>
+    </ul>
+    <ol>
+      <li>Ordered item one</li>
+      <li>Ordered item two</li>
+    </ol>
+
+    <h2>Table</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hunter</td><td>Founder</td><td>Active</td></tr>
+        <tr><td>Kai</td><td>Assistant</td><td>Active</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Form</h2>
+    <form>
+      <fieldset>
+        <legend>Contact</legend>
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Jane Doe">
+        <br><br>
+        <label for="msg">Message</label>
+        <textarea id="msg" placeholder="Say something"></textarea>
+        <br><br>
+        <label><input type="radio" name="opt" checked> Option A</label>
+        <label><input type="radio" name="opt"> Option B</label>
+      </fieldset>
+      <button type="button">Reset</button>
+      <button type="submit">Save</button>
+      <button type="button" class="button-error">Delete</button>
+    </form>
+
+    <h2>Details</h2>
+    <details>
+      <summary>Click to expand</summary>
+      <p>Hidden content revealed on toggle.</p>
+    </details>
+
+    <hr>
+
+    <h2>Grid utility</h2>
+    <div class="grid">
+      <div class="material-medium" style="padding: 16px; background: white;">Cell 1</div>
+      <div class="material-medium" style="padding: 16px; background: white;">Cell 2</div>
+      <div class="material-medium" style="padding: 16px; background: white;">Cell 3</div>
+    </div>
+
+    <h2>Materials</h2>
+    <div class="grid">
+      <div class="material-base" style="padding: 16px; background: white;">base</div>
+      <div class="material-small" style="padding: 16px; background: white;">small</div>
+      <div class="material-medium" style="padding: 16px; background: white;">medium</div>
+      <div class="material-large" style="padding: 16px; background: white;">large</div>
+      <div class="material-menu" style="padding: 16px; background: white;">menu</div>
+      <div class="material-modal" style="padding: 16px; background: white;">modal</div>
+    </div>
+
+    <h2>Button sizes</h2>
+    <button type="button" class="button-small">Small</button>
+    <button type="button">Medium</button>
+    <button type="button" class="button-large">Large</button>
+
+    <h2>The grid aesthetic</h2>
+    <div class="vc-grid-bg vc-grid-frame" style="height: 160px; padding: 24px;">
+      <p>Graph-paper background with corner crosses.</p>
+    </div>
+  </main>
+</body>
+</html>

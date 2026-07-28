@@ -1,0 +1,1538 @@
+/*!
+ * vercel.css — The Triangle Web
+ * Drop-in stylesheet that vercelifies raw semantic HTML by default,
+ * using Vercel's Geist design system tokens (light theme).
+ *
+ * Usage: <link rel="stylesheet" href="vercel.css">
+ * No JS, no build step, no bundled fonts — falls back to system fonts.
+ * To use real Geist fonts, add an @font-face block above :root and it
+ * will take over automatically (see --vc-font-sans / --vc-font-mono).
+ *
+ * Component sizing, border technique (1px ring via box-shadow instead of
+ * `border`), and focus-ring recipes were cross-checked against the live
+ * button/input/materials pages at vercel.com/geist via devtools computed
+ * styles — not guessed from the token spec alone.
+ *
+ * Dark theme follows automatically (`prefers-color-scheme: dark`) or on
+ * demand (set `data-theme="dark"` / `data-theme="light"` on <html> to
+ * force one side). Every dark value below was read the same way — live
+ * computed styles on vercel.com/geist with its own theme switched to
+ * dark — not guessed.
+ */
+
+:root {
+  /* Neutrals */
+  --vc-color-primary: #171717;
+  --vc-color-secondary: #4d4d4d;
+  --vc-color-tertiary: #006bff;
+  --vc-color-neutral: #f2f2f2;
+  --vc-color-background-100: #ffffff;
+  --vc-color-background-200: #fafafa;
+
+  --vc-color-gray-100: #f2f2f2;
+  --vc-color-gray-200: #ebebeb;
+  --vc-color-gray-300: #e6e6e6;
+  --vc-color-gray-400: #eaeaea;
+  --vc-color-gray-500: #c9c9c9;
+  --vc-color-gray-600: #a8a8a8;
+  --vc-color-gray-700: #8f8f8f;
+  --vc-color-gray-800: #7d7d7d;
+  --vc-color-gray-900: #4d4d4d;
+  --vc-color-gray-1000: #171717;
+
+  --vc-color-gray-alpha-100: #0000000d;
+  --vc-color-gray-alpha-200: #00000015;
+  --vc-color-gray-alpha-300: #0000001a;
+  --vc-color-gray-alpha-400: #00000014;
+  --vc-color-gray-alpha-500: #00000036;
+  --vc-color-gray-alpha-600: #0000003d;
+  --vc-color-gray-alpha-700: #00000070;
+  --vc-color-gray-alpha-800: #00000082;
+  --vc-color-gray-alpha-900: #000000b3;
+  --vc-color-gray-alpha-1000: #000000e8;
+
+  /* Accents */
+  --vc-color-blue-100: #f0f7ff;
+  --vc-color-blue-200: #e9f4ff;
+  --vc-color-blue-300: #dfefff;
+  --vc-color-blue-400: #cae7ff;
+  --vc-color-blue-500: #94ccff;
+  --vc-color-blue-600: #48aeff;
+  --vc-color-blue-700: #006bff;
+  --vc-color-blue-800: #0059ec;
+  --vc-color-blue-900: #005ff2;
+  --vc-color-blue-1000: #002359;
+
+  --vc-color-red-100: #ffeeef;
+  --vc-color-red-200: #ffe8ea;
+  --vc-color-red-300: #ffe3e4;
+  --vc-color-red-400: #ffd7d6;
+  --vc-color-red-500: #ffb1b3;
+  --vc-color-red-600: #ff676d;
+  --vc-color-red-700: #fc0035;
+  --vc-color-red-800: #ea001d;
+  --vc-color-red-900: #d8001b;
+  --vc-color-red-1000: #47000c;
+
+  --vc-color-amber-100: #fff6de;
+  --vc-color-amber-200: #fff4cf;
+  --vc-color-amber-300: #fff1c1;
+  --vc-color-amber-400: #ffdc73;
+  --vc-color-amber-500: #ffc543;
+  --vc-color-amber-600: #ffa600;
+  --vc-color-amber-700: #ffae00;
+  --vc-color-amber-800: #ff9300;
+  --vc-color-amber-900: #aa4d00;
+  --vc-color-amber-1000: #561900;
+
+  --vc-color-green-100: #ecfdec;
+  --vc-color-green-200: #e5fce7;
+  --vc-color-green-300: #d3fad1;
+  --vc-color-green-400: #b9f5bc;
+  --vc-color-green-500: #82eb8d;
+  --vc-color-green-600: #4ce15e;
+  --vc-color-green-700: #28a948;
+  --vc-color-green-800: #279141;
+  --vc-color-green-900: #107d32;
+  --vc-color-green-1000: #003a00;
+
+  --vc-color-teal-100: #defffb;
+  --vc-color-teal-200: #ddfef6;
+  --vc-color-teal-300: #ccf9f1;
+  --vc-color-teal-400: #b1f7ec;
+  --vc-color-teal-500: #52f0db;
+  --vc-color-teal-600: #00e3c4;
+  --vc-color-teal-700: #00ac96;
+  --vc-color-teal-800: #00927f;
+  --vc-color-teal-900: #007f70;
+  --vc-color-teal-1000: #003f34;
+
+  --vc-color-purple-100: #faf0ff;
+  --vc-color-purple-200: #f9f0ff;
+  --vc-color-purple-300: #f6e8ff;
+  --vc-color-purple-400: #f2d9ff;
+  --vc-color-purple-500: #dfa7ff;
+  --vc-color-purple-600: #c979ff;
+  --vc-color-purple-700: #a000f8;
+  --vc-color-purple-800: #8500d1;
+  --vc-color-purple-900: #7d00cc;
+  --vc-color-purple-1000: #2f004e;
+
+  --vc-color-pink-100: #ffe8f6;
+  --vc-color-pink-200: #ffe8f3;
+  --vc-color-pink-300: #ffdfeb;
+  --vc-color-pink-400: #ffd3e1;
+  --vc-color-pink-500: #fdb3cc;
+  --vc-color-pink-600: #f97ea7;
+  --vc-color-pink-700: #f22782;
+  --vc-color-pink-800: #e4106e;
+  --vc-color-pink-900: #c41562;
+  --vc-color-pink-1000: #460523;
+
+  /* Fonts (no bundled files — system fallback stacks) */
+  --vc-font-sans: "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --vc-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Spacing (4px scale) */
+  --vc-space-base: 4px;
+  --vc-space-1: 4px;
+  --vc-space-2: 8px;
+  --vc-space-3: 12px;
+  --vc-space-4: 16px;
+  --vc-space-6: 24px;
+  --vc-space-8: 32px;
+  --vc-space-10: 40px;
+  --vc-space-16: 64px;
+  --vc-space-24: 96px;
+
+  /* Radius */
+  --vc-radius-sm: 6px;
+  --vc-radius-md: 12px;
+  --vc-radius-lg: 16px;
+  --vc-radius-full: 9999px;
+
+  /* Elevation */
+  --vc-shadow-raised: 0 2px 2px rgba(0, 0, 0, 0.04);
+  --vc-shadow-popover: 0 1px 1px rgba(0, 0, 0, 0.02),
+    0 4px 8px -4px rgba(0, 0, 0, 0.04), 0 16px 24px -8px rgba(0, 0, 0, 0.06);
+  --vc-shadow-modal: 0 1px 1px rgba(0, 0, 0, 0.02),
+    0 8px 16px -4px rgba(0, 0, 0, 0.04), 0 24px 32px -8px rgba(0, 0, 0, 0.06);
+
+  /* Motion — two eases with different jobs. Verified live: hover/color
+     transitions on buttons and inputs use the plain "standard" curve;
+     the bouncy overshoot curve from the token spec is reserved for
+     reveal/entrance motion (popovers, dialogs), not everyday hovers. */
+  --vc-ease: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  --vc-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --vc-duration-fast: 150ms;
+  --vc-duration-popover: 200ms;
+  --vc-duration-overlay: 300ms;
+
+  /* Focus ring — inner layer is transparent by default (borderless
+     elements: links, primary buttons) and set to a border color by
+     bordered elements (secondary buttons) so the same :focus-visible
+     rule below renders both a 2-layer and a 3-layer ring correctly. */
+  --vc-ring-inner: transparent;
+
+  /* A few theme-sensitive literals that aren't part of the palette scale
+     but still flip between light/dark (verified: input focus glow goes
+     from black to white, primary-button hover goes from near-black to
+     near-white, backdrops darken further on an already-dark page). */
+  --vc-glow-focus: rgba(0, 0, 0, 0.16);
+  --vc-button-primary-hover-bg: hsl(0, 0%, 22%);
+  --vc-backdrop: rgba(0, 0, 0, 0.16);
+
+  /* Syntax colors — read directly off vercel.com/geist/code-block's own
+     highlighted snippets (light theme), token by token. There's no
+     tokenizer here (no JS), so pair these with the .token-* classes below
+     when hand-marking a code sample. */
+  --vc-syntax-plain: #171717;
+  --vc-syntax-comment: #4d4d4d;
+  --vc-syntax-keyword: #bd2864;
+  --vc-syntax-entity: #7820bc;
+  --vc-syntax-tag: #297a3a;
+  --vc-syntax-property: #cb2a2f;
+}
+
+/* Dark-theme companions. Kept as a separate, clearly-labeled set of
+   variables (rather than overwriting the light ones directly) so the
+   activation rules further down can do a simple var-to-var reassignment
+   instead of duplicating every literal color value twice. */
+:root {
+  --vc-color-primary-dark: hsl(0, 0%, 93%);
+  --vc-color-secondary-dark: hsl(0, 0%, 63%);
+  --vc-color-tertiary-dark: hsl(212, 100%, 48%);
+  --vc-color-neutral-dark: hsl(0, 0%, 10%);
+  --vc-color-background-100-dark: hsl(0, 0%, 4%);
+  --vc-color-background-200-dark: hsl(0, 0%, 0%);
+
+  --vc-color-gray-100-dark: hsl(0, 0%, 10%);
+  --vc-color-gray-200-dark: hsl(0, 0%, 12%);
+  --vc-color-gray-300-dark: hsl(0, 0%, 16%);
+  --vc-color-gray-400-dark: hsl(0, 0%, 18%);
+  --vc-color-gray-500-dark: hsl(0, 0%, 27%);
+  --vc-color-gray-600-dark: hsl(0, 0%, 53%);
+  --vc-color-gray-700-dark: hsl(0, 0%, 56%);
+  --vc-color-gray-800-dark: hsl(0, 0%, 49%);
+  --vc-color-gray-900-dark: hsl(0, 0%, 63%);
+  --vc-color-gray-1000-dark: hsl(0, 0%, 93%);
+
+  --vc-color-gray-alpha-100-dark: #ffffff0f;
+  --vc-color-gray-alpha-200-dark: #ffffff17;
+  --vc-color-gray-alpha-300-dark: #ffffff21;
+  --vc-color-gray-alpha-400-dark: #ffffff24;
+  --vc-color-gray-alpha-500-dark: #ffffff3d;
+  --vc-color-gray-alpha-600-dark: #ffffff82;
+  --vc-color-gray-alpha-700-dark: #ffffff8a;
+  --vc-color-gray-alpha-800-dark: #ffffff78;
+  --vc-color-gray-alpha-900-dark: #ffffff9c;
+  --vc-color-gray-alpha-1000-dark: #ffffffeb;
+
+  --vc-color-blue-100-dark: hsl(216, 50%, 12%);
+  --vc-color-blue-200-dark: hsl(214, 59%, 15%);
+  --vc-color-blue-300-dark: hsl(213, 71%, 20%);
+  --vc-color-blue-400-dark: hsl(212, 78%, 23%);
+  --vc-color-blue-500-dark: hsl(211, 86%, 27%);
+  --vc-color-blue-600-dark: hsl(206, 100%, 50%);
+  --vc-color-blue-700-dark: hsl(212, 100%, 48%);
+  --vc-color-blue-800-dark: hsl(212, 100%, 41%);
+  --vc-color-blue-900-dark: hsl(210, 100%, 66%);
+  --vc-color-blue-1000-dark: hsl(206, 100%, 96%);
+
+  --vc-color-red-100-dark: hsl(357, 37%, 12%);
+  --vc-color-red-200-dark: hsl(357, 46%, 16%);
+  --vc-color-red-300-dark: hsl(356, 54%, 22%);
+  --vc-color-red-400-dark: hsl(357, 55%, 26%);
+  --vc-color-red-500-dark: hsl(357, 60%, 32%);
+  --vc-color-red-600-dark: hsl(358, 75%, 59%);
+  --vc-color-red-700-dark: hsl(358, 75%, 59%);
+  --vc-color-red-800-dark: hsl(358, 69%, 52%);
+  --vc-color-red-900-dark: hsl(358, 100%, 69%);
+  --vc-color-red-1000-dark: hsl(353, 90%, 96%);
+
+  --vc-color-amber-100-dark: hsl(35, 100%, 8%);
+  --vc-color-amber-200-dark: hsl(32, 100%, 10%);
+  --vc-color-amber-300-dark: hsl(33, 100%, 15%);
+  --vc-color-amber-400-dark: hsl(35, 100%, 17%);
+  --vc-color-amber-500-dark: hsl(35, 91%, 22%);
+  --vc-color-amber-600-dark: hsl(39, 85%, 49%);
+  --vc-color-amber-700-dark: hsl(39, 100%, 57%);
+  --vc-color-amber-800-dark: hsl(35, 100%, 52%);
+  --vc-color-amber-900-dark: hsl(39, 90%, 50%);
+  --vc-color-amber-1000-dark: hsl(40, 94%, 93%);
+
+  --vc-color-green-100-dark: hsl(136, 50%, 9%);
+  --vc-color-green-200-dark: hsl(137, 50%, 12%);
+  --vc-color-green-300-dark: hsl(136, 50%, 14%);
+  --vc-color-green-400-dark: hsl(135, 70%, 16%);
+  --vc-color-green-500-dark: hsl(135, 70%, 23%);
+  --vc-color-green-600-dark: hsl(135, 70%, 34%);
+  --vc-color-green-700-dark: hsl(131, 41%, 46%);
+  --vc-color-green-800-dark: hsl(132, 43%, 39%);
+  --vc-color-green-900-dark: hsl(131, 43%, 57%);
+  --vc-color-green-1000-dark: hsl(136, 73%, 94%);
+
+  --vc-color-teal-100-dark: hsl(169, 78%, 7%);
+  --vc-color-teal-200-dark: hsl(170, 74%, 9%);
+  --vc-color-teal-300-dark: hsl(171, 75%, 13%);
+  --vc-color-teal-400-dark: hsl(171, 85%, 13%);
+  --vc-color-teal-500-dark: hsl(172, 85%, 20%);
+  --vc-color-teal-600-dark: hsl(172, 85%, 32%);
+  --vc-color-teal-700-dark: hsl(173, 80%, 36%);
+  --vc-color-teal-800-dark: hsl(173, 83%, 30%);
+  --vc-color-teal-900-dark: hsl(174, 90%, 41%);
+  --vc-color-teal-1000-dark: hsl(166, 71%, 93%);
+
+  --vc-color-purple-100-dark: hsl(283, 30%, 12%);
+  --vc-color-purple-200-dark: hsl(281, 38%, 16%);
+  --vc-color-purple-300-dark: hsl(279, 44%, 23%);
+  --vc-color-purple-400-dark: hsl(277, 46%, 28%);
+  --vc-color-purple-500-dark: hsl(274, 49%, 35%);
+  --vc-color-purple-600-dark: hsl(272, 51%, 54%);
+  --vc-color-purple-700-dark: hsl(272, 51%, 54%);
+  --vc-color-purple-800-dark: hsl(272, 47%, 45%);
+  --vc-color-purple-900-dark: hsl(275, 80%, 71%);
+  --vc-color-purple-1000-dark: hsl(281, 73%, 96%);
+
+  --vc-color-pink-100-dark: hsl(335, 32%, 12%);
+  --vc-color-pink-200-dark: hsl(335, 43%, 16%);
+  --vc-color-pink-300-dark: hsl(335, 47%, 21%);
+  --vc-color-pink-400-dark: hsl(335, 51%, 22%);
+  --vc-color-pink-500-dark: hsl(335, 57%, 27%);
+  --vc-color-pink-600-dark: hsl(336, 75%, 40%);
+  --vc-color-pink-700-dark: hsl(336, 80%, 58%);
+  --vc-color-pink-800-dark: hsl(336, 74%, 51%);
+  --vc-color-pink-900-dark: hsl(341, 90%, 67%);
+  --vc-color-pink-1000-dark: hsl(333, 90%, 96%);
+
+  --vc-glow-focus-dark: rgba(255, 255, 255, 0.24);
+  --vc-button-primary-hover-bg-dark: hsl(0, 0%, 80%);
+  --vc-backdrop-dark: rgba(0, 0, 0, 0.5);
+
+  /* Syntax colors, dark — same live snippet, theme switched to dark. */
+  --vc-syntax-plain-dark: #ededed;
+  --vc-syntax-comment-dark: #a1a1a1;
+  --vc-syntax-keyword-dark: #f75f8f;
+  --vc-syntax-entity-dark: #bf7af0;
+  --vc-syntax-tag-dark: #62c073;
+  --vc-syntax-property-dark: #ff6166;
+}
+
+/* Activation: swap every light value for its dark companion, either
+   automatically (OS preference) or on demand via data-theme. A page
+   using this file gets dark mode for free; data-theme lets a manual
+   toggle override the system preference either direction. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vc-color-primary: var(--vc-color-primary-dark);
+    --vc-color-secondary: var(--vc-color-secondary-dark);
+    --vc-color-tertiary: var(--vc-color-tertiary-dark);
+    --vc-color-neutral: var(--vc-color-neutral-dark);
+    --vc-color-background-100: var(--vc-color-background-100-dark);
+    --vc-color-background-200: var(--vc-color-background-200-dark);
+    --vc-color-gray-100: var(--vc-color-gray-100-dark);
+    --vc-color-gray-200: var(--vc-color-gray-200-dark);
+    --vc-color-gray-300: var(--vc-color-gray-300-dark);
+    --vc-color-gray-400: var(--vc-color-gray-400-dark);
+    --vc-color-gray-500: var(--vc-color-gray-500-dark);
+    --vc-color-gray-600: var(--vc-color-gray-600-dark);
+    --vc-color-gray-700: var(--vc-color-gray-700-dark);
+    --vc-color-gray-800: var(--vc-color-gray-800-dark);
+    --vc-color-gray-900: var(--vc-color-gray-900-dark);
+    --vc-color-gray-1000: var(--vc-color-gray-1000-dark);
+    --vc-color-gray-alpha-100: var(--vc-color-gray-alpha-100-dark);
+    --vc-color-gray-alpha-200: var(--vc-color-gray-alpha-200-dark);
+    --vc-color-gray-alpha-300: var(--vc-color-gray-alpha-300-dark);
+    --vc-color-gray-alpha-400: var(--vc-color-gray-alpha-400-dark);
+    --vc-color-gray-alpha-500: var(--vc-color-gray-alpha-500-dark);
+    --vc-color-gray-alpha-600: var(--vc-color-gray-alpha-600-dark);
+    --vc-color-gray-alpha-700: var(--vc-color-gray-alpha-700-dark);
+    --vc-color-gray-alpha-800: var(--vc-color-gray-alpha-800-dark);
+    --vc-color-gray-alpha-900: var(--vc-color-gray-alpha-900-dark);
+    --vc-color-gray-alpha-1000: var(--vc-color-gray-alpha-1000-dark);
+    --vc-color-blue-100: var(--vc-color-blue-100-dark);
+    --vc-color-blue-200: var(--vc-color-blue-200-dark);
+    --vc-color-blue-300: var(--vc-color-blue-300-dark);
+    --vc-color-blue-400: var(--vc-color-blue-400-dark);
+    --vc-color-blue-500: var(--vc-color-blue-500-dark);
+    --vc-color-blue-600: var(--vc-color-blue-600-dark);
+    --vc-color-blue-700: var(--vc-color-blue-700-dark);
+    --vc-color-blue-800: var(--vc-color-blue-800-dark);
+    --vc-color-blue-900: var(--vc-color-blue-900-dark);
+    --vc-color-blue-1000: var(--vc-color-blue-1000-dark);
+    --vc-color-red-100: var(--vc-color-red-100-dark);
+    --vc-color-red-200: var(--vc-color-red-200-dark);
+    --vc-color-red-300: var(--vc-color-red-300-dark);
+    --vc-color-red-400: var(--vc-color-red-400-dark);
+    --vc-color-red-500: var(--vc-color-red-500-dark);
+    --vc-color-red-600: var(--vc-color-red-600-dark);
+    --vc-color-red-700: var(--vc-color-red-700-dark);
+    --vc-color-red-800: var(--vc-color-red-800-dark);
+    --vc-color-red-900: var(--vc-color-red-900-dark);
+    --vc-color-red-1000: var(--vc-color-red-1000-dark);
+    --vc-color-amber-100: var(--vc-color-amber-100-dark);
+    --vc-color-amber-200: var(--vc-color-amber-200-dark);
+    --vc-color-amber-300: var(--vc-color-amber-300-dark);
+    --vc-color-amber-400: var(--vc-color-amber-400-dark);
+    --vc-color-amber-500: var(--vc-color-amber-500-dark);
+    --vc-color-amber-600: var(--vc-color-amber-600-dark);
+    --vc-color-amber-700: var(--vc-color-amber-700-dark);
+    --vc-color-amber-800: var(--vc-color-amber-800-dark);
+    --vc-color-amber-900: var(--vc-color-amber-900-dark);
+    --vc-color-amber-1000: var(--vc-color-amber-1000-dark);
+    --vc-color-green-100: var(--vc-color-green-100-dark);
+    --vc-color-green-200: var(--vc-color-green-200-dark);
+    --vc-color-green-300: var(--vc-color-green-300-dark);
+    --vc-color-green-400: var(--vc-color-green-400-dark);
+    --vc-color-green-500: var(--vc-color-green-500-dark);
+    --vc-color-green-600: var(--vc-color-green-600-dark);
+    --vc-color-green-700: var(--vc-color-green-700-dark);
+    --vc-color-green-800: var(--vc-color-green-800-dark);
+    --vc-color-green-900: var(--vc-color-green-900-dark);
+    --vc-color-green-1000: var(--vc-color-green-1000-dark);
+    --vc-color-teal-100: var(--vc-color-teal-100-dark);
+    --vc-color-teal-200: var(--vc-color-teal-200-dark);
+    --vc-color-teal-300: var(--vc-color-teal-300-dark);
+    --vc-color-teal-400: var(--vc-color-teal-400-dark);
+    --vc-color-teal-500: var(--vc-color-teal-500-dark);
+    --vc-color-teal-600: var(--vc-color-teal-600-dark);
+    --vc-color-teal-700: var(--vc-color-teal-700-dark);
+    --vc-color-teal-800: var(--vc-color-teal-800-dark);
+    --vc-color-teal-900: var(--vc-color-teal-900-dark);
+    --vc-color-teal-1000: var(--vc-color-teal-1000-dark);
+    --vc-color-purple-100: var(--vc-color-purple-100-dark);
+    --vc-color-purple-200: var(--vc-color-purple-200-dark);
+    --vc-color-purple-300: var(--vc-color-purple-300-dark);
+    --vc-color-purple-400: var(--vc-color-purple-400-dark);
+    --vc-color-purple-500: var(--vc-color-purple-500-dark);
+    --vc-color-purple-600: var(--vc-color-purple-600-dark);
+    --vc-color-purple-700: var(--vc-color-purple-700-dark);
+    --vc-color-purple-800: var(--vc-color-purple-800-dark);
+    --vc-color-purple-900: var(--vc-color-purple-900-dark);
+    --vc-color-purple-1000: var(--vc-color-purple-1000-dark);
+    --vc-color-pink-100: var(--vc-color-pink-100-dark);
+    --vc-color-pink-200: var(--vc-color-pink-200-dark);
+    --vc-color-pink-300: var(--vc-color-pink-300-dark);
+    --vc-color-pink-400: var(--vc-color-pink-400-dark);
+    --vc-color-pink-500: var(--vc-color-pink-500-dark);
+    --vc-color-pink-600: var(--vc-color-pink-600-dark);
+    --vc-color-pink-700: var(--vc-color-pink-700-dark);
+    --vc-color-pink-800: var(--vc-color-pink-800-dark);
+    --vc-color-pink-900: var(--vc-color-pink-900-dark);
+    --vc-color-pink-1000: var(--vc-color-pink-1000-dark);
+    --vc-glow-focus: var(--vc-glow-focus-dark);
+    --vc-button-primary-hover-bg: var(--vc-button-primary-hover-bg-dark);
+    --vc-backdrop: var(--vc-backdrop-dark);
+    --vc-syntax-plain: var(--vc-syntax-plain-dark);
+    --vc-syntax-comment: var(--vc-syntax-comment-dark);
+    --vc-syntax-keyword: var(--vc-syntax-keyword-dark);
+    --vc-syntax-entity: var(--vc-syntax-entity-dark);
+    --vc-syntax-tag: var(--vc-syntax-tag-dark);
+    --vc-syntax-property: var(--vc-syntax-property-dark);
+  }
+
+  :root:not([data-theme="light"]) .material-small {
+    box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+      0 1px 2px rgba(0, 0, 0, 0.16);
+  }
+  :root:not([data-theme="light"]) .material-medium {
+    box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+      0 2px 2px rgba(0, 0, 0, 0.32), 0 8px 8px -8px rgba(0, 0, 0, 0.16);
+  }
+}
+
+/* Same reassignment, forced on regardless of system preference. */
+:root[data-theme="dark"] {
+  --vc-color-primary: var(--vc-color-primary-dark);
+  --vc-color-secondary: var(--vc-color-secondary-dark);
+  --vc-color-tertiary: var(--vc-color-tertiary-dark);
+  --vc-color-neutral: var(--vc-color-neutral-dark);
+  --vc-color-background-100: var(--vc-color-background-100-dark);
+  --vc-color-background-200: var(--vc-color-background-200-dark);
+  --vc-color-gray-100: var(--vc-color-gray-100-dark);
+  --vc-color-gray-200: var(--vc-color-gray-200-dark);
+  --vc-color-gray-300: var(--vc-color-gray-300-dark);
+  --vc-color-gray-400: var(--vc-color-gray-400-dark);
+  --vc-color-gray-500: var(--vc-color-gray-500-dark);
+  --vc-color-gray-600: var(--vc-color-gray-600-dark);
+  --vc-color-gray-700: var(--vc-color-gray-700-dark);
+  --vc-color-gray-800: var(--vc-color-gray-800-dark);
+  --vc-color-gray-900: var(--vc-color-gray-900-dark);
+  --vc-color-gray-1000: var(--vc-color-gray-1000-dark);
+  --vc-color-gray-alpha-100: var(--vc-color-gray-alpha-100-dark);
+  --vc-color-gray-alpha-200: var(--vc-color-gray-alpha-200-dark);
+  --vc-color-gray-alpha-300: var(--vc-color-gray-alpha-300-dark);
+  --vc-color-gray-alpha-400: var(--vc-color-gray-alpha-400-dark);
+  --vc-color-gray-alpha-500: var(--vc-color-gray-alpha-500-dark);
+  --vc-color-gray-alpha-600: var(--vc-color-gray-alpha-600-dark);
+  --vc-color-gray-alpha-700: var(--vc-color-gray-alpha-700-dark);
+  --vc-color-gray-alpha-800: var(--vc-color-gray-alpha-800-dark);
+  --vc-color-gray-alpha-900: var(--vc-color-gray-alpha-900-dark);
+  --vc-color-gray-alpha-1000: var(--vc-color-gray-alpha-1000-dark);
+  --vc-color-blue-100: var(--vc-color-blue-100-dark);
+  --vc-color-blue-200: var(--vc-color-blue-200-dark);
+  --vc-color-blue-300: var(--vc-color-blue-300-dark);
+  --vc-color-blue-400: var(--vc-color-blue-400-dark);
+  --vc-color-blue-500: var(--vc-color-blue-500-dark);
+  --vc-color-blue-600: var(--vc-color-blue-600-dark);
+  --vc-color-blue-700: var(--vc-color-blue-700-dark);
+  --vc-color-blue-800: var(--vc-color-blue-800-dark);
+  --vc-color-blue-900: var(--vc-color-blue-900-dark);
+  --vc-color-blue-1000: var(--vc-color-blue-1000-dark);
+  --vc-color-red-100: var(--vc-color-red-100-dark);
+  --vc-color-red-200: var(--vc-color-red-200-dark);
+  --vc-color-red-300: var(--vc-color-red-300-dark);
+  --vc-color-red-400: var(--vc-color-red-400-dark);
+  --vc-color-red-500: var(--vc-color-red-500-dark);
+  --vc-color-red-600: var(--vc-color-red-600-dark);
+  --vc-color-red-700: var(--vc-color-red-700-dark);
+  --vc-color-red-800: var(--vc-color-red-800-dark);
+  --vc-color-red-900: var(--vc-color-red-900-dark);
+  --vc-color-red-1000: var(--vc-color-red-1000-dark);
+  --vc-color-amber-100: var(--vc-color-amber-100-dark);
+  --vc-color-amber-200: var(--vc-color-amber-200-dark);
+  --vc-color-amber-300: var(--vc-color-amber-300-dark);
+  --vc-color-amber-400: var(--vc-color-amber-400-dark);
+  --vc-color-amber-500: var(--vc-color-amber-500-dark);
+  --vc-color-amber-600: var(--vc-color-amber-600-dark);
+  --vc-color-amber-700: var(--vc-color-amber-700-dark);
+  --vc-color-amber-800: var(--vc-color-amber-800-dark);
+  --vc-color-amber-900: var(--vc-color-amber-900-dark);
+  --vc-color-amber-1000: var(--vc-color-amber-1000-dark);
+  --vc-color-green-100: var(--vc-color-green-100-dark);
+  --vc-color-green-200: var(--vc-color-green-200-dark);
+  --vc-color-green-300: var(--vc-color-green-300-dark);
+  --vc-color-green-400: var(--vc-color-green-400-dark);
+  --vc-color-green-500: var(--vc-color-green-500-dark);
+  --vc-color-green-600: var(--vc-color-green-600-dark);
+  --vc-color-green-700: var(--vc-color-green-700-dark);
+  --vc-color-green-800: var(--vc-color-green-800-dark);
+  --vc-color-green-900: var(--vc-color-green-900-dark);
+  --vc-color-green-1000: var(--vc-color-green-1000-dark);
+  --vc-color-teal-100: var(--vc-color-teal-100-dark);
+  --vc-color-teal-200: var(--vc-color-teal-200-dark);
+  --vc-color-teal-300: var(--vc-color-teal-300-dark);
+  --vc-color-teal-400: var(--vc-color-teal-400-dark);
+  --vc-color-teal-500: var(--vc-color-teal-500-dark);
+  --vc-color-teal-600: var(--vc-color-teal-600-dark);
+  --vc-color-teal-700: var(--vc-color-teal-700-dark);
+  --vc-color-teal-800: var(--vc-color-teal-800-dark);
+  --vc-color-teal-900: var(--vc-color-teal-900-dark);
+  --vc-color-teal-1000: var(--vc-color-teal-1000-dark);
+  --vc-color-purple-100: var(--vc-color-purple-100-dark);
+  --vc-color-purple-200: var(--vc-color-purple-200-dark);
+  --vc-color-purple-300: var(--vc-color-purple-300-dark);
+  --vc-color-purple-400: var(--vc-color-purple-400-dark);
+  --vc-color-purple-500: var(--vc-color-purple-500-dark);
+  --vc-color-purple-600: var(--vc-color-purple-600-dark);
+  --vc-color-purple-700: var(--vc-color-purple-700-dark);
+  --vc-color-purple-800: var(--vc-color-purple-800-dark);
+  --vc-color-purple-900: var(--vc-color-purple-900-dark);
+  --vc-color-purple-1000: var(--vc-color-purple-1000-dark);
+  --vc-color-pink-100: var(--vc-color-pink-100-dark);
+  --vc-color-pink-200: var(--vc-color-pink-200-dark);
+  --vc-color-pink-300: var(--vc-color-pink-300-dark);
+  --vc-color-pink-400: var(--vc-color-pink-400-dark);
+  --vc-color-pink-500: var(--vc-color-pink-500-dark);
+  --vc-color-pink-600: var(--vc-color-pink-600-dark);
+  --vc-color-pink-700: var(--vc-color-pink-700-dark);
+  --vc-color-pink-800: var(--vc-color-pink-800-dark);
+  --vc-color-pink-900: var(--vc-color-pink-900-dark);
+  --vc-color-pink-1000: var(--vc-color-pink-1000-dark);
+  --vc-glow-focus: var(--vc-glow-focus-dark);
+  --vc-button-primary-hover-bg: var(--vc-button-primary-hover-bg-dark);
+  --vc-backdrop: var(--vc-backdrop-dark);
+  --vc-syntax-plain: var(--vc-syntax-plain-dark);
+  --vc-syntax-comment: var(--vc-syntax-comment-dark);
+  --vc-syntax-keyword: var(--vc-syntax-keyword-dark);
+  --vc-syntax-entity: var(--vc-syntax-entity-dark);
+  --vc-syntax-tag: var(--vc-syntax-tag-dark);
+  --vc-syntax-property: var(--vc-syntax-property-dark);
+}
+
+:root[data-theme="dark"] .material-small {
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 1px 2px rgba(0, 0, 0, 0.16);
+}
+:root[data-theme="dark"] .material-medium {
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 2px 2px rgba(0, 0, 0, 0.32), 0 8px 8px -8px rgba(0, 0, 0, 0.16);
+}
+
+/* Theme transition — color/background/box-shadow ease across the switch
+   instead of snapping, but only for the switch itself; everyday hovers
+   above already set their own transitions and shouldn't inherit this. */
+html {
+  transition: background-color var(--vc-duration-overlay) var(--vc-ease-standard);
+}
+body,
+.material-base,
+.material-small,
+.material-medium,
+.material-large,
+.material-tooltip,
+.material-menu,
+.material-modal,
+.material-fullscreen {
+  transition: background-color var(--vc-duration-overlay) var(--vc-ease-standard),
+    box-shadow var(--vc-duration-overlay) var(--vc-ease-standard),
+    color var(--vc-duration-overlay) var(--vc-ease-standard);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reset                                                                   */
+/* ---------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Base document                                                          */
+/* ---------------------------------------------------------------------- */
+
+body {
+  background: var(--vc-color-background-100);
+  color: var(--vc-color-primary);
+  font-family: var(--vc-font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Typography                                                              */
+/* ---------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--vc-font-sans);
+  font-weight: 600;
+  color: var(--vc-color-primary);
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -2.4px;
+  margin-bottom: var(--vc-space-6);
+}
+
+h2 {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -1.28px;
+  margin-bottom: var(--vc-space-4);
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.96px;
+  margin-bottom: var(--vc-space-4);
+}
+
+h4 {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  margin-bottom: var(--vc-space-3);
+}
+
+h5 {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  margin-bottom: var(--vc-space-2);
+}
+
+h6 {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  margin-bottom: var(--vc-space-2);
+}
+
+/* Display sizes for hero copy that don't fit the h1-h6 hierarchy */
+.text-heading-72 {
+  font-family: var(--vc-font-sans);
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 72px;
+  letter-spacing: -4.32px;
+}
+.text-heading-64 {
+  font-family: var(--vc-font-sans);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 64px;
+  letter-spacing: -3.84px;
+}
+.text-heading-56 {
+  font-family: var(--vc-font-sans);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+}
+.text-heading-48 {
+  font-family: var(--vc-font-sans);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 56px;
+  letter-spacing: -2.88px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--vc-color-primary);
+  margin-bottom: var(--vc-space-4);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Larger copy sizes for hero/lede text that plain <p> doesn't cover */
+.text-copy-20 {
+  font-size: 20px;
+  line-height: 32px;
+}
+.text-copy-18 {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+small {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--vc-color-secondary);
+}
+
+.text-mono {
+  font-family: var(--vc-font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--vc-color-gray-900);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+/* Inline text semantics — the elements the-monospace-web didn't need to
+   cover (no terminal has a <mark> or a <kbd>) but a design system does. */
+abbr[title] {
+  text-decoration: underline dotted var(--vc-color-gray-600);
+  text-decoration-thickness: 1px;
+  cursor: help;
+}
+
+cite,
+dfn,
+var {
+  font-style: italic;
+}
+
+var {
+  font-family: var(--vc-font-mono);
+}
+
+kbd {
+  font-family: var(--vc-font-mono);
+  font-size: 12px;
+  color: var(--vc-color-primary);
+  background: var(--vc-color-background-100);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 1px 1px rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+mark {
+  background: var(--vc-color-amber-300);
+  color: var(--vc-color-primary);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+samp {
+  font-family: var(--vc-font-mono);
+  font-size: 13px;
+}
+
+q {
+  color: var(--vc-color-secondary);
+  font-style: italic;
+}
+
+s,
+del {
+  color: var(--vc-color-gray-700);
+  text-decoration-color: var(--vc-color-gray-500);
+}
+
+ins,
+u {
+  text-decoration-color: var(--vc-color-blue-700);
+}
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+}
+
+time,
+data {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+address {
+  font-style: italic;
+  color: var(--vc-color-secondary);
+  line-height: 24px;
+  margin-bottom: var(--vc-space-4);
+}
+
+a {
+  color: var(--vc-color-tertiary);
+  text-decoration: none;
+  border-radius: var(--vc-radius-sm);
+  transition: color var(--vc-duration-fast) var(--vc-ease-standard);
+}
+
+a:hover {
+  color: var(--vc-color-blue-800);
+  text-decoration: underline;
+}
+
+ul,
+ol {
+  padding-left: var(--vc-space-6);
+  margin-bottom: var(--vc-space-4);
+}
+
+li {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: var(--vc-space-1);
+}
+
+li > ul,
+li > ol {
+  margin-top: var(--vc-space-1);
+  margin-bottom: 0;
+}
+
+dl {
+  margin-bottom: var(--vc-space-4);
+}
+
+dt {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--vc-color-primary);
+}
+
+dd {
+  font-size: 14px;
+  color: var(--vc-color-secondary);
+  padding-left: var(--vc-space-4);
+  margin-bottom: var(--vc-space-2);
+}
+
+blockquote {
+  border-left: 2px solid var(--vc-color-gray-alpha-400);
+  padding-left: var(--vc-space-4);
+  color: var(--vc-color-gray-900);
+  margin-bottom: var(--vc-space-4);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--vc-color-gray-alpha-300);
+  margin: var(--vc-space-6) 0;
+}
+
+code {
+  font-family: var(--vc-font-mono);
+  font-size: 13px;
+  background: var(--vc-color-gray-100);
+  color: var(--vc-color-primary);
+  padding: 2px 6px;
+  border-radius: var(--vc-radius-sm);
+}
+
+pre {
+  font-family: var(--vc-font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  background: var(--vc-color-gray-100);
+  color: var(--vc-color-primary);
+  padding: var(--vc-space-4);
+  border-radius: var(--vc-radius-md);
+  overflow-x: auto;
+  margin-bottom: var(--vc-space-4);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Syntax token classes — hand-mark spans in a snippet since there's no
+   tokenizer here. Colors are --vc-syntax-* (see :root), lifted straight
+   off vercel.com/geist/code-block's own highlighted examples. */
+.token-comment {
+  color: var(--vc-syntax-comment);
+}
+.token-keyword {
+  color: var(--vc-syntax-keyword);
+}
+.token-entity {
+  color: var(--vc-syntax-entity);
+}
+.token-tag {
+  color: var(--vc-syntax-tag);
+}
+.token-property {
+  color: var(--vc-syntax-property);
+}
+
+details {
+  border: 1px solid var(--vc-color-gray-alpha-400);
+  border-radius: var(--vc-radius-md);
+  padding: var(--vc-space-3) var(--vc-space-4);
+  margin-bottom: var(--vc-space-4);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+details[open] summary {
+  margin-bottom: var(--vc-space-2);
+}
+
+/* Native <dialog> gets the same treatment as .material-modal, plus the
+   soft black backdrop glow verified on real Geist inputs (rgba(0,0,0,.16))
+   reused here since Vercel doesn't publish a dedicated backdrop token. */
+dialog {
+  background: var(--vc-color-background-100);
+  color: var(--vc-color-primary);
+  border: none;
+  border-radius: var(--vc-radius-md);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400), var(--vc-shadow-modal);
+  padding: var(--vc-space-6);
+  max-width: min(480px, calc(100vw - var(--vc-space-8)));
+}
+
+dialog::backdrop {
+  background: var(--vc-backdrop);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Tables                                                                  */
+/* ---------------------------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  margin-bottom: var(--vc-space-4);
+}
+
+th,
+td {
+  text-align: left;
+  padding: var(--vc-space-2) var(--vc-space-3);
+  border-bottom: 1px solid var(--vc-color-gray-200);
+}
+
+th {
+  font-weight: 600;
+  color: var(--vc-color-primary);
+  border-bottom: 1px solid var(--vc-color-gray-300);
+}
+
+tbody tr {
+  transition: background var(--vc-duration-fast) var(--vc-ease-standard);
+}
+
+tbody tr:hover {
+  background: var(--vc-color-gray-100);
+}
+
+caption {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--vc-color-secondary);
+  text-align: left;
+  padding-bottom: var(--vc-space-2);
+}
+
+tfoot td,
+tfoot th {
+  border-bottom: none;
+  border-top: 1px solid var(--vc-color-gray-300);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Forms                                                                   */
+/* ---------------------------------------------------------------------- */
+
+label {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--vc-color-primary);
+  margin-bottom: var(--vc-space-1);
+}
+
+fieldset {
+  border: 1px solid var(--vc-color-gray-alpha-400);
+  border-radius: var(--vc-radius-md);
+  padding: var(--vc-space-4);
+  margin-bottom: var(--vc-space-4);
+}
+
+legend {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 var(--vc-space-1);
+}
+
+/* Borders on inputs/buttons are drawn as a 1px box-shadow ring rather than
+   `border` — this is the actual Geist technique (verified via devtools on
+   vercel.com/geist/input): crisper edge, and it composes cleanly with the
+   focus ring below instead of fighting it for the same box edge. */
+input,
+textarea,
+select {
+  font-family: var(--vc-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--vc-color-primary);
+  background: var(--vc-color-background-100);
+  border: none;
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400);
+  border-radius: var(--vc-radius-sm);
+  padding: 0 var(--vc-space-3);
+  height: 36px;
+  width: 100%;
+  transition: box-shadow var(--vc-duration-fast) var(--vc-ease-standard);
+}
+
+textarea {
+  height: auto;
+  min-height: 80px;
+  padding: var(--vc-space-3);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-500);
+}
+
+/* Inputs get their own focus treatment: a darker ring plus a soft black
+   glow, no blue — distinct from the accent focus ring used on buttons,
+   links, and other controls (verified: real Geist inputs never go blue). */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-600),
+    0 0 0 4px var(--vc-glow-focus);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--vc-color-gray-700);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  height: auto;
+  margin-right: var(--vc-space-2);
+  accent-color: var(--vc-color-blue-700);
+}
+
+/* Native select: keep the same box-shadow ring as text inputs, replace
+   the OS-drawn arrow with a flat chevron so it doesn't clash. */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%234D4D4D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--vc-space-3) center;
+  padding-right: var(--vc-space-8);
+}
+
+input[type="color"] {
+  width: 40px;
+  height: 36px;
+  padding: var(--vc-space-1);
+  cursor: pointer;
+}
+
+input[type="file"] {
+  padding: var(--vc-space-1);
+  border: none;
+  box-shadow: none;
+}
+
+input[type="file"]::file-selector-button {
+  font-family: var(--vc-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  height: 28px;
+  padding: 0 10px;
+  margin-right: var(--vc-space-2);
+  border: none;
+  border-radius: var(--vc-radius-sm);
+  background: var(--vc-color-background-100);
+  color: var(--vc-color-primary);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-400);
+  cursor: pointer;
+  transition: background var(--vc-duration-fast) var(--vc-ease-standard);
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--vc-color-gray-100);
+}
+
+/* Range: a flat 4px track and a solid circular thumb, cross-browser via
+   the two vendor pseudo-elements (no shared shorthand exists). */
+input[type="range"] {
+  appearance: none;
+  height: 4px;
+  border-radius: var(--vc-radius-full);
+  background: var(--vc-color-gray-300);
+  box-shadow: none;
+  padding: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--vc-radius-full);
+  background: var(--vc-color-blue-700);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: var(--vc-radius-full);
+  background: var(--vc-color-blue-700);
+  cursor: pointer;
+}
+
+output {
+  font-family: var(--vc-font-mono);
+  font-size: 14px;
+  color: var(--vc-color-primary);
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: var(--vc-radius-full);
+  background: var(--vc-color-gray-200);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--vc-color-gray-200);
+  border-radius: var(--vc-radius-full);
+}
+
+progress::-webkit-progress-value {
+  background: var(--vc-color-blue-700);
+  border-radius: var(--vc-radius-full);
+}
+
+progress::-moz-progress-bar {
+  background: var(--vc-color-blue-700);
+  border-radius: var(--vc-radius-full);
+}
+
+meter {
+  width: 100%;
+  height: 8px;
+}
+
+/* Bare <button> defaults to the neutral (secondary) variant — a hairline
+   ring, no fill. A submit button auto-promotes to primary (solid) — the
+   one important action per view, no class required. Sizing (36px default,
+   32/40 for small/large) matches the live Button component, not the
+   generic 40px in the raw token spec. */
+button {
+  font-family: var(--vc-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: var(--vc-radius-sm);
+  padding: 0 10px;
+  height: 36px;
+  cursor: pointer;
+  background: var(--vc-color-background-100);
+  color: var(--vc-color-primary);
+  border: none;
+  box-shadow: 0 0 0 1px var(--vc-color-gray-400);
+  transition: background var(--vc-duration-fast) var(--vc-ease-standard);
+  --vc-ring-inner: var(--vc-color-gray-400);
+}
+
+button:hover {
+  background: var(--vc-color-gray-100);
+}
+
+button:active {
+  background: var(--vc-color-gray-200);
+}
+
+button[type="submit"] {
+  background: var(--vc-color-gray-1000);
+  color: var(--vc-color-background-100);
+  box-shadow: none;
+  --vc-ring-inner: transparent;
+}
+
+button[type="submit"]:hover {
+  background: var(--vc-button-primary-hover-bg);
+}
+
+button[type="submit"]:active {
+  background: var(--vc-color-primary);
+}
+
+/* Explicit variants for cases raw HTML can't express */
+.button-primary {
+  background: var(--vc-color-gray-1000);
+  color: var(--vc-color-background-100);
+  box-shadow: none;
+  --vc-ring-inner: transparent;
+}
+.button-primary:hover {
+  background: var(--vc-button-primary-hover-bg);
+}
+
+.button-secondary {
+  background: var(--vc-color-background-100);
+  color: var(--vc-color-primary);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-400);
+  --vc-ring-inner: var(--vc-color-gray-400);
+}
+
+.button-tertiary {
+  background: transparent;
+  color: var(--vc-color-primary);
+  box-shadow: none;
+  --vc-ring-inner: transparent;
+}
+.button-tertiary:hover {
+  background: var(--vc-color-gray-alpha-100);
+}
+
+.button-error {
+  background: var(--vc-color-red-800);
+  color: #ffffff;
+  box-shadow: none;
+  --vc-ring-inner: transparent;
+}
+.button-error:hover {
+  background: var(--vc-color-red-900);
+}
+
+.button-small,
+.input-small {
+  height: 32px;
+  font-size: 14px;
+  border-radius: var(--vc-radius-sm);
+}
+
+.button-large,
+.input-large {
+  height: 40px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+.button-large {
+  padding: 0 14px;
+}
+
+[disabled] {
+  background: var(--vc-color-gray-100) !important;
+  color: var(--vc-color-gray-700) !important;
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400) !important;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Media                                                                   */
+/* ---------------------------------------------------------------------- */
+
+img,
+video {
+  width: 100%;
+  border-radius: var(--vc-radius-md);
+}
+
+figure {
+  margin-bottom: var(--vc-space-4);
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--vc-color-gray-900);
+  margin-top: var(--vc-space-2);
+}
+
+audio {
+  width: 100%;
+}
+
+iframe,
+embed,
+object {
+  width: 100%;
+  border: none;
+  border-radius: var(--vc-radius-md);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Global states                                                          */
+/* ---------------------------------------------------------------------- */
+
+/* Verified recipe (vercel.com/geist/button, secondary variant): a 1px
+   inner ring in the element's own border color, a 2px background gap,
+   then a 4px accent ring. --vc-ring-inner defaults to transparent so
+   borderless elements (links, primary buttons) get the same rule
+   collapsed down to the plain 2-layer ring. */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--vc-ring-inner),
+    0 0 0 2px var(--vc-color-background-100), 0 0 0 4px var(--vc-color-blue-700);
+}
+
+::selection {
+  background: var(--vc-color-blue-200);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Utilities                                                               */
+/* ---------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--vc-space-4);
+}
+
+@media (min-width: 601px) {
+  .container {
+    padding: 0 var(--vc-space-6);
+  }
+}
+
+@media (min-width: 961px) {
+  .container {
+    padding: 0 var(--vc-space-8);
+  }
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vc-space-4);
+}
+
+.grid > * {
+  flex: 1 1 0;
+}
+
+/* Materials — named and scoped exactly like vercel.com/geist/materials:
+   "Surface" sits on the page (base/small/medium/large), "Floating" sits
+   above it (tooltip/menu/modal/fullscreen). Every tier layers a 1px
+   hairline ring under its elevation shadow, same as the verified
+   material-* classes on the live site — light-theme alphas are carried
+   over from the original token spec (dark theme uses stronger alphas
+   there since black shadows read weaker on a near-black background). */
+.material-base {
+  border-radius: var(--vc-radius-sm);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400);
+}
+.material-small {
+  border-radius: var(--vc-radius-sm);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.material-medium {
+  border-radius: var(--vc-radius-md);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 2px 2px rgba(0, 0, 0, 0.04), 0 8px 8px -8px rgba(0, 0, 0, 0.04);
+}
+.material-large {
+  border-radius: var(--vc-radius-md);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 2px 2px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+}
+
+.material-tooltip {
+  border-radius: var(--vc-radius-sm);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400),
+    0 1px 1px rgba(0, 0, 0, 0.02), 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+.material-menu {
+  border-radius: var(--vc-radius-md);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400), var(--vc-shadow-popover);
+}
+.material-modal {
+  border-radius: var(--vc-radius-md);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400), var(--vc-shadow-modal);
+}
+.material-fullscreen {
+  border-radius: var(--vc-radius-lg);
+  box-shadow: 0 0 0 1px var(--vc-color-gray-alpha-400), var(--vc-shadow-modal);
+}
+
+.rounded-sm {
+  border-radius: var(--vc-radius-sm);
+}
+.rounded-md {
+  border-radius: var(--vc-radius-md);
+}
+.rounded-lg {
+  border-radius: var(--vc-radius-lg);
+}
+.rounded-full {
+  border-radius: var(--vc-radius-full);
+}
+
+.text-secondary {
+  color: var(--vc-color-secondary);
+}
+.text-tertiary {
+  color: var(--vc-color-tertiary);
+}
+
+/* The grid — "a huge part of the new Vercel aesthetic" per the Geist
+   docs. Vercel's own version is a React component with animated corner
+   crosses; this is a CSS-only approximation of the same idea: a graph-
+   paper hairline grid with small "+" marks at the frame's corners. */
+.vc-grid-bg {
+  background-image: repeating-linear-gradient(
+      to right,
+      var(--vc-color-gray-alpha-200) 0 1px,
+      transparent 1px 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--vc-color-gray-alpha-200) 0 1px,
+      transparent 1px 100%
+    );
+  background-size: var(--vc-space-10) var(--vc-space-10);
+}
+
+.vc-grid-frame {
+  position: relative;
+}
+.vc-grid-frame::before,
+.vc-grid-frame::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--vc-font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--vc-color-gray-600);
+  pointer-events: none;
+}
+.vc-grid-frame::before {
+  top: -6px;
+  left: -6px;
+}
+.vc-grid-frame::after {
+  bottom: -6px;
+  right: -6px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reduced motion                                                          */
+/* ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
